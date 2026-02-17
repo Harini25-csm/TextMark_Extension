@@ -1,0 +1,217 @@
+/*
+ * content.css — TextMark Web Highlighter
+ *
+ * ══════════════════════════════════════════════════════════════
+ * THE ONE CRITICAL RULE:
+ * "display" must NEVER have !important on #tm-float-btn or
+ * #tm-toolbar. If it does, JavaScript cannot override it and
+ * the button will ALWAYS stay hidden no matter what JS does.
+ * ══════════════════════════════════════════════════════════════
+ */
+
+#tm-float-btn {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+
+  background: linear-gradient(145deg, #6B7FFF 0%, #4A5CE8 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25), 0 0 0 3px rgba(255,255,255,0.9) !important;
+
+  /* ✅ NO !important on display — JS must be able to set this */
+  display: none;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  pointer-events: auto !important;
+
+  transition: opacity 0.15s ease, transform 0.18s ease, box-shadow 0.15s ease !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+  float: none !important;
+  font-size: 0 !important;
+  transform-origin: center center !important;
+}
+
+#tm-float-btn:hover {
+  transform: scale(1.12) !important;
+  box-shadow: 0 4px 20px rgba(75,92,232,0.5), 0 0 0 3px rgba(255,255,255,1) !important;
+}
+
+#tm-float-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: white !important;
+  fill: none !important;
+  display: block !important;
+  pointer-events: none !important;
+  flex-shrink: 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   COLOR TOOLBAR — same rule: NO !important on display
+   ══════════════════════════════════════════════════════════════ */
+
+#tm-toolbar {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+
+  /* ✅ NO !important on display */
+  display: none;
+
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06) !important;
+
+  transition: opacity 0.15s ease, transform 0.18s ease !important;
+  transform-origin: bottom center !important;
+
+  margin: 0 !important;
+  border: none !important;
+  box-sizing: border-box !important;
+  float: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.tm-toolbar-label {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.7px !important;
+  text-transform: uppercase !important;
+  color: #aaa !important;
+  display: block !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  font-family: inherit !important;
+}
+
+.tm-swatch-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tm-swatch {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  border: 2.5px solid transparent !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: transform 0.15s ease, box-shadow 0.12s ease !important;
+  box-sizing: border-box !important;
+  font-size: 0 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.tm-swatch:hover {
+  transform: scale(1.2) !important;
+  border-color: rgba(0,0,0,0.3) !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25) !important;
+}
+
+.tm-swatch:active {
+  transform: scale(0.93) !important;
+}
+
+.tm-eraser {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #EBEBF0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  border: 2px solid rgba(0,0,0,0.08) !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin-left: 4px !important;
+  transition: transform 0.15s ease, background 0.12s ease !important;
+  box-sizing: border-box !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  position: relative !important;
+}
+
+.tm-eraser::before {
+  content: '' !important;
+  position: absolute !important;
+  left: -8px !important;
+  top: 4px !important;
+  width: 1px !important;
+  height: 18px !important;
+  background: rgba(0,0,0,0.15) !important;
+}
+
+.tm-eraser:hover {
+  transform: scale(1.15) !important;
+  background: #DDDDE8 !important;
+}
+
+.tm-eraser svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: #666 !important;
+  fill: none !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HIGHLIGHT MARKS applied to the page text
+   ══════════════════════════════════════════════════════════════ */
+
+mark.tm-highlight {
+  border-radius: 3px !important;
+  padding: 1px 2px !important;
+  margin: 0 !important;
+  display: inline !important;
+  position: static !important;
+
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  text-decoration: inherit !important;
+  vertical-align: baseline !important;
+
+  cursor: text !important;
+  transition: filter 0.12s ease !important;
+}
+
+mark.tm-highlight:hover {
+  filter: brightness(0.9) !important;
+}

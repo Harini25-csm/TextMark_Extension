@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TextMark</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER — Brand identity bar
+  ═══════════════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-logo">
+      <!-- Marker/pen icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="header-title">TextMark</h1>
+      <p class="header-sub">Web Highlighter</p>
+    </div>
+    <!-- Live pill badge showing current page highlight count -->
+    <div class="badge-pill" id="countBadge">
+      <span id="countNumber">0</span> on page
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       STATUS ROW — Shows extension is active
+  ═══════════════════════════════════════════════════════ -->
+  <div class="status-row">
+    <span class="status-dot"></span>
+    <span class="status-label">Active on all pages</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HOW TO USE — Quick usage guide
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section">
+    <h2 class="section-heading">How to use</h2>
+    <ol class="steps-list">
+      <li>
+        <span class="step-icon">①</span>
+        <span>Select any text on a webpage</span>
+      </li>
+      <li>
+        <span class="step-icon">②</span>
+        <span>Click the <strong>blue button</strong> that appears</span>
+      </li>
+      <li>
+        <span class="step-icon">③</span>
+        <span>Pick a highlight color from the toolbar</span>
+      </li>
+      <li>
+        <span class="step-icon">④</span>
+        <span>Highlights <em>automatically saved</em> — refresh safe!</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       COLORS — Visual legend of available colors
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section">
+    <h2 class="section-heading">Available colors</h2>
+    <div class="color-row">
+      <span class="color-chip" style="background:#FFE566; color:#6B5600;">Yellow</span>
+      <span class="color-chip" style="background:#B4F0B4; color:#1A5C1A;">Green</span>
+      <span class="color-chip" style="background:#B0D8F5; color:#0A3D6B;">Blue</span>
+      <span class="color-chip" style="background:#F9C4D8; color:#7A1040;">Pink</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ACTIONS — Buttons to manage highlights
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section actions-section">
+    <h2 class="section-heading">Manage highlights</h2>
+
+    <button class="action-btn btn-danger" id="clearPageBtn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+      </svg>
+      Clear This Page
+    </button>
+
+    <button class="action-btn btn-neutral" id="clearAllBtn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>
+      </svg>
+      Clear All Pages
+    </button>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOAST — Temporary confirmation message
+  ═══════════════════════════════════════════════════════ -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    Highlights persist after page refresh ✦
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

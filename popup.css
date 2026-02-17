@@ -1,0 +1,308 @@
+/*
+ * =============================================================================
+ * popup.css — TextMark Web Highlighter
+ * =============================================================================
+ *
+ * Styles the extension popup (the window that opens when you click
+ * the TextMark icon in Chrome's toolbar).
+ *
+ * Design aesthetic: "Soft Utilitarian" — clean, functional, no fluff.
+ * Warm off-white background. Structured sections. Subtle depth.
+ * Typography: "Sora" — a geometric sans-serif with personality.
+ *
+ * Fixed popup width is required for Chrome extensions (280px is standard).
+ * =============================================================================
+ */
+
+/* ─── Font Import ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
+
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 286px;
+  background: #F7F8FC;
+  font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: #1C1E2A;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* Prevent scrollbars in the popup */
+}
+
+/* ─── Header ───────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 18px 14px;
+
+  /* Gradient header — a subtle deep indigo wash */
+  background: linear-gradient(135deg, #3A4BD0 0%, #5B6FE8 55%, #7B5EA7 100%);
+  color: white;
+  position: relative;
+}
+
+.header-logo {
+  width: 38px;
+  height: 38px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.header-logo svg {
+  stroke: white;
+}
+
+.header-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.header-sub {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.75;
+  margin-top: 1px;
+}
+
+/* Badge in header showing count */
+.badge-pill {
+  margin-left: auto;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.1px;
+}
+
+#countNumber {
+  font-weight: 700;
+}
+
+/* ─── Status Row ───────────────────────────────────────────────────────────── */
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: #EDEEF8;
+  border-bottom: 1px solid #E2E4F0;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D07A;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(52, 208, 122, 0.3);
+  animation: pulse-green 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(52, 208, 122, 0.3); }
+  50%       { box-shadow: 0 0 0 5px rgba(52, 208, 122, 0.10); }
+}
+
+.status-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4A4F6E;
+}
+
+/* ─── Sections ─────────────────────────────────────────────────────────────── */
+
+.section {
+  padding: 13px 18px;
+  border-bottom: 1px solid #EAECF5;
+}
+
+.section-heading {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #9A9DB8;
+  margin-bottom: 9px;
+}
+
+/* ─── Steps List ───────────────────────────────────────────────────────────── */
+
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: #3A3D54;
+}
+
+.step-icon {
+  font-size: 13px;
+  color: #5B6FE8;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: -1px;
+}
+
+.steps-list strong {
+  color: #5B6FE8;
+  font-weight: 600;
+}
+
+.steps-list em {
+  font-style: normal;
+  font-weight: 600;
+  color: #34A060;
+}
+
+/* ─── Color Chips ──────────────────────────────────────────────────────────── */
+
+.color-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.color-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.1px;
+}
+
+/* ─── Action Buttons ───────────────────────────────────────────────────────── */
+
+.actions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-bottom: none;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.14s ease;
+  letter-spacing: 0.1px;
+}
+
+.action-btn svg {
+  flex-shrink: 0;
+}
+
+/* Red-tinted "Clear This Page" button */
+.btn-danger {
+  background: #FFF0F0;
+  color: #CC3333;
+  border: 1.5px solid #FFD5D5;
+}
+
+.btn-danger svg {
+  stroke: #CC3333;
+}
+
+.btn-danger:hover {
+  background: #FFE4E4;
+  border-color: #FFB8B8;
+}
+
+/* Neutral "Clear All Pages" button */
+.btn-neutral {
+  background: #EDEEF8;
+  color: #5B6080;
+  border: 1.5px solid #E0E2F0;
+}
+
+.btn-neutral svg {
+  stroke: #5B6080;
+}
+
+.btn-neutral:hover {
+  background: #E4E5F5;
+  color: #3A3D54;
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ─── Toast Notification ───────────────────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1C1E2A;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 20px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 999;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ─── Footer ───────────────────────────────────────────────────────────────── */
+
+.footer {
+  text-align: center;
+  padding: 10px 18px 13px;
+  font-size: 10.5px;
+  color: #B0B3CC;
+  letter-spacing: 0.15px;
+}
